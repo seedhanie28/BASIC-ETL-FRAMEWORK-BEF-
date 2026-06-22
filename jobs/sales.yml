@@ -1,0 +1,43 @@
+name: sales
+description: Demo sales month-to-date dari Oracle ke ClickHouse
+
+source:
+  type: oracle
+  connection:
+    host: ${ORACLE_HOST:-localhost}
+    port: ${ORACLE_PORT:-1521}
+    service_name: ${ORACLE_SERVICE:-FREEPDB1}
+    user: ${ORACLE_USER:-ETL_DEMO}
+    password: ${ORACLE_PASSWORD:-etl_demo_password}
+  query: sql/oracle/sales.sql
+
+target:
+  type: clickhouse
+  connection:
+    host: ${CLICKHOUSE_HOST:-localhost}
+    port: ${CLICKHOUSE_PORT:-8123}
+    user: ${CLICKHOUSE_USER:-etl}
+    password: ${CLICKHOUSE_PASSWORD:-etl_demo_password}
+  table: etl_demo.sales
+  strategy: replace_range
+
+date_mode: month_to_date
+chunk_size: 1000
+max_workers: ${ETL_MAX_WORKERS:-5}
+
+branches:
+  CMB:
+    source_code: CMB
+    dc_code: "5006"
+  MCX:
+    source_code: MCX
+    dc_code: "5008"
+  MRL:
+    source_code: MRL
+    dc_code: "5010"
+  SLG:
+    source_code: SLG
+    dc_code: "5012"
+  SRY:
+    source_code: SRY
+    dc_code: "5014"

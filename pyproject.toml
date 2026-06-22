@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "basic-etl-framework-py"
+version = "0.1.0"
+description = "A reusable, configuration-driven Python ETL skeleton"
+requires-python = ">=3.12"
+
+[project.scripts]
+etl = "etl_framework.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["etl_framework*"]
+
